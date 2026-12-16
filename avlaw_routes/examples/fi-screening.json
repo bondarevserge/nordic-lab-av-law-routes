@@ -1,0 +1,688 @@
+{
+  "as_of": "2026-12-16",
+  "question": "Who decides the special-event permit, and which fee should the organiser budget?",
+  "scope": "One Finnish special-event permit under section 11 for unclassified, unmarked films. This example covers decisions from 1 January through 16 December 2026 and applications pending from 1 January 2024. The screening date is contextual.",
+  "inputs": {
+    "pending": {
+      "kind": "date",
+      "prompt": "Confirm when the document initiating this same application reached the competent authority. Use its receipt or case record. For electronic filing check when the document became available for processing. A sent timestamp alone usually cannot establish that."
+    },
+    "decision": {
+      "kind": "date",
+      "prompt": "Confirm when the authority decided or will decide the matter."
+    },
+    "screening": {
+      "kind": "date",
+      "prompt": "Confirm the screening date."
+    },
+    "waiver": {
+      "kind": "enum",
+      "values": [
+        "granted",
+        "none"
+      ],
+      "prompt": "Confirm whether the authority actually granted the full waiver. Eligibility alone is insufficient."
+    }
+  },
+  "chronology": [
+    [
+      "pending",
+      "decision"
+    ],
+    [
+      "decision",
+      "screening"
+    ]
+  ],
+  "scope_evidence": [
+    "conditions",
+    "old_refusal",
+    "new_refusal",
+    "old_waiver",
+    "new_waiver",
+    "pending",
+    "electronic",
+    "fallback"
+  ],
+  "cautions": [
+    "First check that the films need a section 11 permit. Kuvi may refuse it or set conditions on venue, time and audience age.",
+    "There is a fee even on refusal. A full waiver is discretionary for state or municipal education or culture, or qualifying public-benefit work promoting general cultural activity.",
+    "A sent timestamp by itself normally does not establish receipt. See the limited exception in Act 13/2003 §10(2)."
+  ],
+  "outputs": {
+    "authority": {
+      "requires": [
+        "decision"
+      ],
+      "refs": [
+        "power",
+        "agency_date",
+        "transfer",
+        "references"
+      ],
+      "boundary": "Decision date outside the reviewed period. Check the applicable agency law.",
+      "rules": [
+        {
+          "when": {
+            "decision": [
+              "2026-01-01",
+              "2026-12-16"
+            ]
+          },
+          "value": "Taide- ja kulttuurivirasto / Konst- och kulturmyndigheten (Kuvi)",
+          "reason": "Kuvi took over pending matters and references to KAVI on 1 January 2026.",
+          "refs": [
+            "power",
+            "agency_date",
+            "transfer",
+            "references"
+          ]
+        }
+      ]
+    },
+    "standard_permit_fee_eur": {
+      "requires": [
+        "decision",
+        "pending"
+      ],
+      "refs": [
+        "new_period",
+        "saving",
+        "old_period",
+        "old_tariff",
+        "new_tariff",
+        "pending",
+        "electronic",
+        "fallback"
+      ],
+      "boundary": "Check the tariff and transitional rules at the earlier filing date or later decision date.",
+      "rules": [
+        {
+          "when": {
+            "decision": [
+              "2026-01-01",
+              "2026-12-16"
+            ],
+            "pending": [
+              "2024-01-01",
+              "2025-12-31"
+            ]
+          },
+          "value": 165,
+          "reason": "The fee saving clause preserves the 2024–25 schedule.",
+          "refs": [
+            "old_tariff",
+            "old_period",
+            "new_period",
+            "saving"
+          ]
+        },
+        {
+          "when": {
+            "decision": [
+              "2026-01-01",
+              "2026-12-16"
+            ],
+            "pending": [
+              "2026-01-01",
+              "2026-12-16"
+            ]
+          },
+          "value": 170,
+          "reason": "The new schedule applies to a new matter in 2026.",
+          "refs": [
+            "new_tariff",
+            "new_period",
+            "saving"
+          ]
+        }
+      ]
+    },
+    "permit_fee_due_eur": {
+      "requires": [
+        "decision",
+        "pending",
+        "waiver"
+      ],
+      "refs": [
+        "old_waiver",
+        "new_waiver"
+      ],
+      "boundary": "Check the tariff and waiver for this period.",
+      "rules": [
+        {
+          "when": {
+            "decision": [
+              "2026-01-01",
+              "2026-12-16"
+            ],
+            "pending": [
+              "2024-01-01",
+              "2025-12-31"
+            ],
+            "waiver": [
+              "granted",
+              "granted"
+            ]
+          },
+          "value": 0,
+          "reason": "Full waiver confirmed.",
+          "refs": [
+            "old_waiver",
+            "old_tariff",
+            "saving",
+            "new_period",
+            "old_period"
+          ]
+        },
+        {
+          "when": {
+            "decision": [
+              "2026-01-01",
+              "2026-12-16"
+            ],
+            "pending": [
+              "2026-01-01",
+              "2026-12-16"
+            ],
+            "waiver": [
+              "granted",
+              "granted"
+            ]
+          },
+          "value": 0,
+          "reason": "Full waiver confirmed.",
+          "refs": [
+            "new_waiver",
+            "new_tariff",
+            "saving",
+            "new_period"
+          ]
+        },
+        {
+          "when": {
+            "decision": [
+              "2026-01-01",
+              "2026-12-16"
+            ],
+            "pending": [
+              "2024-01-01",
+              "2025-12-31"
+            ],
+            "waiver": [
+              "none",
+              "none"
+            ]
+          },
+          "value": 165,
+          "reason": "No waiver. This excludes incidental costs.",
+          "refs": [
+            "old_waiver",
+            "old_tariff",
+            "saving",
+            "new_period",
+            "old_period"
+          ]
+        },
+        {
+          "when": {
+            "decision": [
+              "2026-01-01",
+              "2026-12-16"
+            ],
+            "pending": [
+              "2026-01-01",
+              "2026-12-16"
+            ],
+            "waiver": [
+              "none",
+              "none"
+            ]
+          },
+          "value": 170,
+          "reason": "No waiver. This excludes incidental costs.",
+          "refs": [
+            "new_waiver",
+            "new_tariff",
+            "saving",
+            "new_period"
+          ]
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "power": {
+      "locator": "710/2011 §11(1)",
+      "english": "On application, the National Audiovisual Institute may authorise the supply of unclassified and unmarked audiovisual programmes at a special event organised for that purpose.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2011/710/fin%4020230244",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2011/710#chp_3__sec_11",
+        "identity": "/akn/fi/act/statute-consolidated/2011/710/fin@20230244",
+        "section_id": "chp_3__sec_11v20130673",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "1d02b569b88675727a1630e77dbc07866221da023e33cd18b0458a35da233ed0",
+        "source_sha256": "1dd46cb9f98ec6b45bb50b339f2c48348f9f45ce152359d3de09c1aaa0311801"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2011/710/swe%4020230244",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2011/710#chp_3__sec_11",
+        "identity": "/akn/fi/act/statute-consolidated/2011/710/swe@20230244",
+        "section_id": "chp_3__sec_11v20130673",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "b11d4181f4e98e2858e1bb64ab77e179c921686673a1e8337029fccee228aaba",
+        "source_sha256": "0dd91e95b4639ff93a37382ee8077eeca0506cbd6b1444663e37506de7024ac5"
+      }
+    },
+    "conditions": {
+      "locator": "710/2011 §11(2)",
+      "english": "A permit can cover one event or a fixed period. Venue, time and audience age may be restricted.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2011/710/fin%4020230244",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2011/710#chp_3__sec_11",
+        "identity": "/akn/fi/act/statute-consolidated/2011/710/fin@20230244",
+        "section_id": "chp_3__sec_11v20130673",
+        "subsection": 2,
+        "point": null,
+        "clause_sha256": "98822b0ca55ff4ab11a9fe1799a7ff56239c2f3272aed9cf6d7c53aa66d01e1e",
+        "source_sha256": "1dd46cb9f98ec6b45bb50b339f2c48348f9f45ce152359d3de09c1aaa0311801"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2011/710/swe%4020230244",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2011/710#chp_3__sec_11",
+        "identity": "/akn/fi/act/statute-consolidated/2011/710/swe@20230244",
+        "section_id": "chp_3__sec_11v20130673",
+        "subsection": 2,
+        "point": null,
+        "clause_sha256": "19ffdf2e3efa5cbec76474dbf78178fec508676c9cf7ab6cecbdea123e91bda1",
+        "source_sha256": "0dd91e95b4639ff93a37382ee8077eeca0506cbd6b1444663e37506de7024ac5"
+      }
+    },
+    "agency_date": {
+      "locator": "511/2025 §7(1)",
+      "english": "The Act takes effect on 1 January 2026.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/511/fin%40",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2025/511#sec_7",
+        "identity": "/akn/fi/act/statute-consolidated/2025/511/fin@",
+        "section_id": "sec_7",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "4da1799f2edc18c79b75468266d92846dcd5b945930dd1f0778de87bccc7f1cc",
+        "source_sha256": "cef242fc085bf6a77946e8223cc5a28fcefcda036ac5cc854f5fa0cf658b754a"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/511/swe%40",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2025/511#sec_7",
+        "identity": "/akn/fi/act/statute-consolidated/2025/511/swe@",
+        "section_id": "sec_7",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "e8f39efe33b2098d0be422d1a69a80c15a6fa277cd2ddad72d4e94d1f3036ac7",
+        "source_sha256": "cbef9bf27a9d1d55ec663aeaa46464743cdde785e9cbf4e8be4654b1d49066a7"
+      }
+    },
+    "transfer": {
+      "locator": "511/2025 §7(8)",
+      "english": "Matters pending at the National Audiovisual Institute or Arts Promotion Centre transfer to the new agency when the Act takes effect.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/511/fin%40",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2025/511#sec_7",
+        "identity": "/akn/fi/act/statute-consolidated/2025/511/fin@",
+        "section_id": "sec_7",
+        "subsection": 8,
+        "point": null,
+        "clause_sha256": "78af0ba8bc2b39d536e443259c31e931cfebd0223840b886e01535e92136434c",
+        "source_sha256": "cef242fc085bf6a77946e8223cc5a28fcefcda036ac5cc854f5fa0cf658b754a"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/511/swe%40",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2025/511#sec_7",
+        "identity": "/akn/fi/act/statute-consolidated/2025/511/swe@",
+        "section_id": "sec_7",
+        "subsection": 8,
+        "point": null,
+        "clause_sha256": "c05a2c57c240d8fe26224230bbd64925b389043a06c8a322aa222c16154cb324",
+        "source_sha256": "cbef9bf27a9d1d55ec663aeaa46464743cdde785e9cbf4e8be4654b1d49066a7"
+      }
+    },
+    "references": {
+      "locator": "511/2025 §7(11)",
+      "english": "From commencement, references in other legislation to either predecessor are read as references to the Arts and Culture Agency.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/511/fin%40",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2025/511#sec_7",
+        "identity": "/akn/fi/act/statute-consolidated/2025/511/fin@",
+        "section_id": "sec_7",
+        "subsection": 11,
+        "point": null,
+        "clause_sha256": "59713ce8e7392f7ef2e15f7ec4f358db79d7f226440264893beeb66addd66a50",
+        "source_sha256": "cef242fc085bf6a77946e8223cc5a28fcefcda036ac5cc854f5fa0cf658b754a"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/511/swe%40",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2025/511#sec_7",
+        "identity": "/akn/fi/act/statute-consolidated/2025/511/swe@",
+        "section_id": "sec_7",
+        "subsection": 11,
+        "point": null,
+        "clause_sha256": "3f5c75961062b94da50db89d1f91efce921db633dbd096cef6e201526bfd7773",
+        "source_sha256": "cbef9bf27a9d1d55ec663aeaa46464743cdde785e9cbf4e8be4654b1d49066a7"
+      }
+    },
+    "new_period": {
+      "locator": "971/2025 §7(1)",
+      "english": "The decree runs from 1 January 2026 through 31 December 2028.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/971/fin%40",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2025/971#sec_7",
+        "identity": "/akn/fi/act/statute-consolidated/2025/971/fin@",
+        "section_id": "sec_7",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "a7593ac0d89f4b26feeb8dce66fe4a87dbbaefdc55f4c913f4bb6c0783d52535",
+        "source_sha256": "28fc9b2e26b213a4950683604f0d6164398c875c904ea8c682f53e45455a674b"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/971/swe%40",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2025/971#sec_7",
+        "identity": "/akn/fi/act/statute-consolidated/2025/971/swe@",
+        "section_id": "sec_7",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "6ee896d9d3c89114cc2972da13a56f426cbc3e5d973d21a8e8cbee50ab13c7a0",
+        "source_sha256": "fff2894114c5ce0727084a7c6746f38cb1e2fb38cb15c11967d78c5f74a1d224"
+      }
+    },
+    "saving": {
+      "locator": "971/2025 §7(2)",
+      "english": "For a matter already pending before commencement, charge under the provisions in force when it became pending.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/971/fin%40",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2025/971#sec_7",
+        "identity": "/akn/fi/act/statute-consolidated/2025/971/fin@",
+        "section_id": "sec_7",
+        "subsection": 2,
+        "point": null,
+        "clause_sha256": "d3ca34aff728cfaee30a612ebb1179135502070b21ef8f340d9c886206077022",
+        "source_sha256": "28fc9b2e26b213a4950683604f0d6164398c875c904ea8c682f53e45455a674b"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/971/swe%40",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2025/971#sec_7",
+        "identity": "/akn/fi/act/statute-consolidated/2025/971/swe@",
+        "section_id": "sec_7",
+        "subsection": 2,
+        "point": null,
+        "clause_sha256": "05da5c194335d7815ff5a3d3e15dd7f2758aa4e099031ecc4303425c76863291",
+        "source_sha256": "fff2894114c5ce0727084a7c6746f38cb1e2fb38cb15c11967d78c5f74a1d224"
+      }
+    },
+    "old_period": {
+      "locator": "1152/2023 §7(1)",
+      "english": "The earlier tariff ran from 1 January 2024 through 31 December 2025.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2023/1152/fin%40",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2023/1152#sec_7",
+        "identity": "/akn/fi/act/statute-consolidated/2023/1152/fin@",
+        "section_id": "sec_7",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "6039157939e24f8ec9884e5e55035efd44fc0d9b1d411d18e6107743276bd1fb",
+        "source_sha256": "6bc961445a0ad291633cb95e88e5fef660f5b096f2fd50460b59324bfc24b284"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2023/1152/swe%40",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2023/1152#sec_7",
+        "identity": "/akn/fi/act/statute-consolidated/2023/1152/swe@",
+        "section_id": "sec_7",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "3283d6a6d19661f91fa72328dbca197a7cb86df0bdbc0b470e0bfa0730183253",
+        "source_sha256": "53d2f5b6f58dd464eacee59cb6cbbb6364f625547868894677ef89ae25644bcb"
+      }
+    },
+    "old_tariff": {
+      "locator": "1152/2023 §1(1)(2)",
+      "english": "The special-event permit to screen without classification and marking costs €165.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2023/1152/fin%40",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2023/1152#sec_1",
+        "identity": "/akn/fi/act/statute-consolidated/2023/1152/fin@",
+        "section_id": "sec_1",
+        "subsection": 1,
+        "point": 2,
+        "clause_sha256": "ca297b0e000bd344d6f1e82ba9c71764f265f0481d0839cbd4458c4eabf9a7d8",
+        "source_sha256": "6bc961445a0ad291633cb95e88e5fef660f5b096f2fd50460b59324bfc24b284"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2023/1152/swe%40",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2023/1152#sec_1",
+        "identity": "/akn/fi/act/statute-consolidated/2023/1152/swe@",
+        "section_id": "sec_1",
+        "subsection": 1,
+        "point": 2,
+        "clause_sha256": "29bcd60ae66ae3cb3914e4f523612970f8b5d6a5129077c0dd5dd1cc7252fe8d",
+        "source_sha256": "53d2f5b6f58dd464eacee59cb6cbbb6364f625547868894677ef89ae25644bcb"
+      }
+    },
+    "old_refusal": {
+      "locator": "1152/2023 §3",
+      "english": "The fee is also charged on refusal.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2023/1152/fin%40",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2023/1152#sec_3",
+        "identity": "/akn/fi/act/statute-consolidated/2023/1152/fin@",
+        "section_id": "sec_3",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "ec13f4d9bcd4464a8dcb9827b22efe1ee4dad756b8bcfdc84c055447c443ec60",
+        "source_sha256": "6bc961445a0ad291633cb95e88e5fef660f5b096f2fd50460b59324bfc24b284"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2023/1152/swe%40",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2023/1152#sec_3",
+        "identity": "/akn/fi/act/statute-consolidated/2023/1152/swe@",
+        "section_id": "sec_3",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "d1765fb0b81dbc4fc5113a0b9ffd049a5d4eb4b10b0c0b693af133146d9db16f",
+        "source_sha256": "53d2f5b6f58dd464eacee59cb6cbbb6364f625547868894677ef89ae25644bcb"
+      }
+    },
+    "old_waiver": {
+      "locator": "1152/2023 §3",
+      "english": "The permit fee may be waived in full for state or municipal education or cultural activities, or public-benefit work promoting general cultural activity.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2023/1152/fin%40",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2023/1152#sec_3",
+        "identity": "/akn/fi/act/statute-consolidated/2023/1152/fin@",
+        "section_id": "sec_3",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "ec13f4d9bcd4464a8dcb9827b22efe1ee4dad756b8bcfdc84c055447c443ec60",
+        "source_sha256": "6bc961445a0ad291633cb95e88e5fef660f5b096f2fd50460b59324bfc24b284"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2023/1152/swe%40",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2023/1152#sec_3",
+        "identity": "/akn/fi/act/statute-consolidated/2023/1152/swe@",
+        "section_id": "sec_3",
+        "subsection": 2,
+        "point": null,
+        "clause_sha256": "79ca35ff51acd6835fabe9f77144a7a72e1098cce953ae283f2b126e95d03eab",
+        "source_sha256": "53d2f5b6f58dd464eacee59cb6cbbb6364f625547868894677ef89ae25644bcb"
+      }
+    },
+    "new_tariff": {
+      "locator": "971/2025 §1(1)(2)",
+      "english": "The special-event permit to screen without classification and marking costs €170.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/971/fin%40",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2025/971#sec_1",
+        "identity": "/akn/fi/act/statute-consolidated/2025/971/fin@",
+        "section_id": "sec_1",
+        "subsection": 1,
+        "point": 2,
+        "clause_sha256": "f883133ebd7f2ddf7da2c682e1af3f43206d3de0c5eaae0e16a856da3abf5b38",
+        "source_sha256": "28fc9b2e26b213a4950683604f0d6164398c875c904ea8c682f53e45455a674b"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/971/swe%40",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2025/971#sec_1",
+        "identity": "/akn/fi/act/statute-consolidated/2025/971/swe@",
+        "section_id": "sec_1",
+        "subsection": 1,
+        "point": 2,
+        "clause_sha256": "0e264532e0b579524fddc5c7b4974cb8a766fa70fb1962c02612bb82082a458d",
+        "source_sha256": "fff2894114c5ce0727084a7c6746f38cb1e2fb38cb15c11967d78c5f74a1d224"
+      }
+    },
+    "new_refusal": {
+      "locator": "971/2025 §3(1)",
+      "english": "The fee is also charged on refusal.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/971/fin%40",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2025/971#sec_3",
+        "identity": "/akn/fi/act/statute-consolidated/2025/971/fin@",
+        "section_id": "sec_3",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "ec13f4d9bcd4464a8dcb9827b22efe1ee4dad756b8bcfdc84c055447c443ec60",
+        "source_sha256": "28fc9b2e26b213a4950683604f0d6164398c875c904ea8c682f53e45455a674b"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/971/swe%40",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2025/971#sec_3",
+        "identity": "/akn/fi/act/statute-consolidated/2025/971/swe@",
+        "section_id": "sec_3",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "020be431c2f2220ed0b9d23bd4e8d3e68cda09638a6151bd2b59d1b5faa03f39",
+        "source_sha256": "fff2894114c5ce0727084a7c6746f38cb1e2fb38cb15c11967d78c5f74a1d224"
+      }
+    },
+    "new_waiver": {
+      "locator": "971/2025 §3(1)",
+      "english": "The permit fee may be waived in full for state or municipal education or cultural activities, or public-benefit work promoting general cultural activity.",
+      "fin": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/971/fin%40",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2025/971#sec_3",
+        "identity": "/akn/fi/act/statute-consolidated/2025/971/fin@",
+        "section_id": "sec_3",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "ec13f4d9bcd4464a8dcb9827b22efe1ee4dad756b8bcfdc84c055447c443ec60",
+        "source_sha256": "28fc9b2e26b213a4950683604f0d6164398c875c904ea8c682f53e45455a674b"
+      },
+      "swe": {
+        "format": "akn",
+        "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2025/971/swe%40",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2025/971#sec_3",
+        "identity": "/akn/fi/act/statute-consolidated/2025/971/swe@",
+        "section_id": "sec_3",
+        "subsection": 1,
+        "point": null,
+        "clause_sha256": "020be431c2f2220ed0b9d23bd4e8d3e68cda09638a6151bd2b59d1b5faa03f39",
+        "source_sha256": "fff2894114c5ce0727084a7c6746f38cb1e2fb38cb15c11967d78c5f74a1d224"
+      }
+    },
+    "pending": {
+      "locator": "434/2003 §20",
+      "english": "A written administrative matter becomes pending on receipt of the initiating document by a competent authority. For permissible oral initiation the necessary information must be recorded.",
+      "fin": {
+        "format": "finlex_page",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/2003/434",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2003/434#part_2__chp_4__sec_20",
+        "clause_sha256": "4504bf343675bebc07d26438c8f7528336ce8bbec863931ab664787cbf1e1307",
+        "source_sha256": "509b31a5d5e9bd67511400eda96206843418ed27b18d448c234b76cd58a8f9f2"
+      },
+      "swe": {
+        "format": "finlex_page",
+        "url": "https://www.finlex.fi/sv/lagstiftning/2003/434",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2003/434#part_2__chp_4__sec_20",
+        "clause_sha256": "f12f9fa78b26add4966ceabb1c297ebdb4cf349dbb559b7e28074041d09c5439",
+        "source_sha256": "a1f4d043522543b8481427a6f188c648fe12659bdf3bfa944ba1c7c3ab9f505e"
+      }
+    },
+    "electronic": {
+      "locator": "13/2003 §10(1)",
+      "english": "An electronic message arrives when it is available for processing in the authority’s receiving device or system.",
+      "fin": {
+        "format": "finlex_page",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/2003/13",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2003/13#chp_3__sec_10",
+        "clause_sha256": "2800dcbbd82f6bb8440ca6ea49e67dff7774e865fa80fa24a750c352dfc3dfd8",
+        "source_sha256": "770ce0404a89f339eaa6ff809503b51b1dada065d4579a09a4f8dcc565418c51"
+      },
+      "swe": {
+        "format": "finlex_page",
+        "url": "https://www.finlex.fi/sv/lagstiftning/2003/13",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2003/13#chp_3__sec_10",
+        "clause_sha256": "6674aa040539faec04e1614114c0a9c1dcfb191d3c00349ee86830fc0aacc194",
+        "source_sha256": "8f65ba6fe6c442b1d43eb4d5ff6dd4d68475629f9a445c814f1c963ffeb149bf"
+      }
+    },
+    "fallback": {
+      "locator": "13/2003 §10(2)",
+      "english": "If receipt time cannot be established because the authority’s system was down or for a comparable reason, reliable proof of sending can establish the statutory time.",
+      "fin": {
+        "format": "finlex_page",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/2003/13",
+        "web": "https://www.finlex.fi/fi/lainsaadanto/2003/13#chp_3__sec_10",
+        "clause_sha256": "619f6fa5150e479d948f24fa37970d108232a7da132a474ae24938b01f30057c",
+        "source_sha256": "770ce0404a89f339eaa6ff809503b51b1dada065d4579a09a4f8dcc565418c51"
+      },
+      "swe": {
+        "format": "finlex_page",
+        "url": "https://www.finlex.fi/sv/lagstiftning/2003/13",
+        "web": "https://www.finlex.fi/sv/lagstiftning/2003/13#chp_3__sec_10",
+        "clause_sha256": "4e1b5b6c87180cbd0a8601bbbd5a9b0042d250ffb55910a72fde8a2feb5abed4",
+        "source_sha256": "8f65ba6fe6c442b1d43eb4d5ff6dd4d68475629f9a445c814f1c963ffeb149bf"
+      }
+    }
+  },
+  "id": "fi-screening",
+  "schema": 1,
+  "example": {
+    "fixed": {
+      "decision": "2026-02-02",
+      "screening": "2026-02-21",
+      "waiver": "none"
+    },
+    "vary": "pending",
+    "values": [
+      "2025-12-31",
+      "2026-01-02"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+# Local builds
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.uv-cache/
+.ruff_cache/
+.coverage
+.pytest_cache/
+.DS_Store
+
+# Source downloads and working material stay outside the release.
+.env
+.env.*
+*.sqlite*
+*.db
+*.zip
+*.pdf
+*.xlsx
+*.csv
+*.xml
+/cache/
+/research/
+/results/
+/private/
+/notes/
+/exports/
