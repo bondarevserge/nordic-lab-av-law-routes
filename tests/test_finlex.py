@@ -5,9 +5,9 @@ import unittest
 from hashlib import sha256
 from urllib.request import Request
 
-from avlaw_routes import finlex
-from avlaw_routes.finlex.model import xml
-from avlaw_routes.sources import HostRedirects, Review, Sources, digest
+from nb_law_routes import finlex
+from nb_law_routes.finlex.model import xml
+from nb_law_routes.sources import HostRedirects, Review, Sources, digest
 
 URI = "/akn/fi/act/statute-consolidated/2020/9/fin@20210234"
 BASE = "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2020/9/"

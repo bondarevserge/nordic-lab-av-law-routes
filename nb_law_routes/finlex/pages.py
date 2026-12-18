@@ -3,7 +3,7 @@
 import json
 import re
 
-from avlaw_routes.sources import norm
+from nb_law_routes.sources import norm
 
 
 def next_text(data):

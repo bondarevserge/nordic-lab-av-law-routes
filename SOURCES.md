@@ -1,60 +1,46 @@
-# Source checks and limits
+**English** · [Français](SOURCES.fr.md)
 
-The examples were reviewed on 16 December 2026. Each live command records the requested URLs, retrieval times and response digests. Hashes help locate a changed source. An editor still needs to check applicability and subsequent amendments.
+> **Disclaimer.** Independent open-source legal-verification software. It is not affiliated with, commissioned by or endorsed by the European Audiovisual Observatory, the Council of Europe or any institution, body, office or agency of the European Union. Its outputs show only whether retrieved primary-source texts and their timestamps match deterministic checks. They are not legal advice, and they carry no implication as to whether any EU directive or regulation has been completely or correctly transposed into national law: that assessment belongs to the European Commission and the Court of Justice of the European Union (for Norway as an EEA State, the EFTA Surveillance Authority and the EFTA Court).
 
-## Finland
+# Sources
 
-```sh
-python3 -m avlaw_routes fi verify --show-text
-python3 -m avlaw_routes fi versions 710/2011
-python3 -m avlaw_routes fi read 710/2011 11 --version 20230244
-python3 -m avlaw_routes fi read 971/2025 7 --original --language swe
-```
+The tool reads only the official hosts listed in `nb_law_routes/sources.py`. Redirects are followed only within the same host and over HTTPS. Requests to one host are spaced at least 1.1 seconds apart. The tool identifies itself as `nb-law-routes/0.3 public research (+stdlib urllib)`.
 
-The first command reopens the cited clauses in Finnish and Swedish. It returns matched source wording with working English notes. `same_clause_new_response` means the full download changed while the normalized clause still matched. A changed clause, wrong identity or unavailable source requires review. The offline example remains a dated illustration.
+## Tier 1: live official sources
 
-The last two commands distinguish a particular consolidated expression from an instrument as published. Copy a version token exactly from the list. Use `--version base` for an empty suffix. A modification timestamp or a consolidation date cannot establish when a particular amendment took effect. If the same section occurs twice, both wordings are returned for review.
+| Country | Host | Record | Used for |
+|---|---|---|---|
+| Denmark | `oda.ft.dk` | Folketing Open Data, `Sag(96448)` (L 70) and `Sag(98113)` (L 159) | Bill status and law number |
+| Denmark | `www.retsinformation.dk` | `eli/lta/2024/615/xml` | Act 615 of 11 June 2024, §§ 4, 5, 9 and 13 |
+| Denmark | `slks.dk` | Agency for Culture and Palaces guidance on the cultural contribution | Comparison with § 4(4) of the Act |
+| Norway | `lovdata.no` | LOV-2025-02-28-2, FOR-2026-11-27-2510, FOR-2026-11-27-2523 | Investment obligation, commencement, first reporting date |
+| Norway | `data.stortinget.no`, `www.stortinget.no` | Case 200243; Lovvedtak 2 (2026-2027) | Step 5 "LOV" (royal assent); § 57(4) wording |
+| Finland | `opendata.finlex.fi`, `www.finlex.fi` | Akoma Ntoso expressions `fin@` and `swe@`, Act 1230/2026; 34 fingerprinted provisions | Bilingual identity and stage |
+| Sweden | `data.riksdagen.se`, `www.riksdagen.se` | SFS document list for 2026:1903; consolidated SFS 1991:1469 and SFS 2010:696; Prop. 2025/26:59 | Constitutional enabling provision versus statutory duty |
+| Sweden | `www.svenskforfattningssamling.se` | `SFS2026-1903.pdf` | Published text of SFS 2026:1903 |
+| Latvia | `likumi.lv`, `www.saeima.lv`, `titania.saeima.lv` | Electronic Mass Media Law (`ta/id/214039`); Saeima records | Consolidated text; urgency status |
+| EU | `publications.europa.eu` | CELLAR `resource/celex/{CELEX}`, English and French | Act identity and text |
+| EU | `eur-lex.europa.eu` | `legal-content/.../TXT/HTML/?uri=CELEX:...` | Detected and rerouted to CELLAR when it answers HTTP 202 |
+| ECtHR | `hudoc.echr.coe.int` | Conversion endpoint `app/conversion/docx/html/body` | Full text of a judgment or decision |
 
-### What controls the screening example
+Other allowlisted hosts used by the URL builders and the radar: `www.vestnesis.lv`, `www.neplp.lv`, `mediemyndigheten.se`, `svenskforfattningssamling.se`.
 
-| Decision | Source | What to check |
+## Tier 2: saved official exports
+
+| Country | Host | How it is used |
 |---|---|---|
-| Permit | [710/2011 §11](https://www.finlex.fi/fi/lainsaadanto/2011/710#chp_3__sec_11) | An application for one event or a period. Grant is discretionary. Check any venue, timing or age conditions. |
-| Authority | [511/2025 §7(1), (8), (11)](https://www.finlex.fi/fi/lainsaadanto/2025/511#sec_7) | On 1 January 2026 the Finnish Arts and Culture Agency, Kuvi, took over pending matters. Other statutory references to KAVI now point to Kuvi. |
-| Applicable fee rules | [971/2025 §7(1)–(2)](https://www.finlex.fi/fi/lainsaadanto/2025/971#sec_7) and [1152/2023 §7](https://www.finlex.fi/fi/lainsaadanto/2023/1152#sec_7) | Check when this same matter legally became pending. |
-| Standard permit fee | [1152/2023 §1(1) point 2](https://www.finlex.fi/fi/lainsaadanto/2023/1152#sec_1) and [971/2025 §1(1) point 2](https://www.finlex.fi/fi/lainsaadanto/2025/971#sec_1) | €165 or €170 per permit. Classification has a separate per-programme price. |
-| Payment | [1152/2023 §3](https://www.finlex.fi/fi/lainsaadanto/2023/1152#sec_3) and [971/2025 §3](https://www.finlex.fi/fi/lainsaadanto/2025/971#sec_3) | A refusal still attracts the fee. A full waiver is discretionary for specified public educational or cultural work and qualifying public-benefit cultural activities. Confirm the grant. |
+| Lithuania | `www.e-tar.lt`, `e-seimas.lrs.lt`, `www.rtk.lt`, `www.lkc.lt` | A person saves the export from the official portal; the tool checks the SHA-256 of the saved bytes and splits the text into articles |
+| Estonia | `www.riigiteataja.ee`, `www.riigikogu.ee`, `ttja.ee`, `adr.rik.ee` | The same, with sections (§) |
 
-For a written application, get the competent authority’s receipt or case record for the initiating document under [434/2003 §20](https://www.finlex.fi/fi/lainsaadanto/2003/434#part_2__chp_4__sec_20). For an electronic filing, check when the message was available for processing. [13/2003 §10](https://www.finlex.fi/fi/lainsaadanto/2003/13#chp_3__sec_10) contains a narrow fallback when a system failure or comparable problem prevents establishing arrival and the sending time is reliably established.
+These portals restrict automated clients that are not browsers. The tool does not try to get past those restrictions. `python3 -m nb_law_routes probe` still records what each portal returns to a plain request.
 
-## Denmark and Norway
+## Status of live endpoints in this release
 
-A Danish bill number needs its parliamentary session. Compare [L 70](https://oda.ft.dk/api/Sag(96448)?$expand=Periode,Sagsstatus) and [L 159](https://oda.ft.dk/api/Sag(98113)?$expand=Periode,Sagsstatus). A voted text can survive after a bill lapses. The Danish check compares these stages with [Act 615](https://www.retsinformation.dk/eli/lta/2024/615), agency material and selected OPUS cells. A shared title is a clue. Confirm the connection in the [explanatory notes, p. 9](https://www.retsinformation.dk/eli/ft/202312L00159/pdf#page=9).
+Verified live via `python3 -m nb_law_routes probe` on 18 December 2026: 24 of 27 official endpoints returned live `HTTP 200` (all Tier-1 national portals, EU CELLAR in English and French, and ECtHR HUDOC conversion); the 2 Tier-2 portals (`www.e-tar.lt` and `www.riigiteataja.ee`) returned expected `HTTP 403` to plain `urllib` requests and are verified via SHA-256 checks on saved official exports; and `eur-lex.europa.eu` HTML returned `HTTP 202` (detected and rerouted to EU CELLAR).
 
-```sh
-python3 -m avlaw_routes find --session 20231 --bill L70
-python3 -m avlaw_routes check no --as-of 2026-12-16
-```
+## Secondary literature
 
-For a Norwegian investment story, compare the [amending act](https://lovdata.no/dokument/LTI/lov/2025-02-28-2), [commencement order](https://lovdata.no/dokument/LTI/forskrift/2026-11-27-2510) and [reporting order](https://lovdata.no/dokument/LTI/forskrift/2026-11-27-2523). The reviewed start for §§2-22 and 2-23 is 1 January 2027. The first investment report under the reviewed §2-10 has a separate due date of 1 September 2028. At or after commencement the command asks for a fresh check.
+Secondary literature is read for context. It is never queried by the tool and never used as evidence for a result.
 
-## Add a local case
-
-Copy the [Finnish example](avlaw_routes/examples/fi-screening.json) outside the package. Replace the facts, sources, output conditions, review date and scope. Use public references and keep case records separate.
-
-- Define each input as a date or one of a list of allowed values. Set a prompt that describes the evidence needed.
-- Give each output its own dependencies, citations and scope limit. Each rule must cover exactly those dependencies. Date intervals include both endpoints. An enumeration uses the same value at both ends.
-- Include a locator, an English note and at least one HTTPS source under each citation. Keep a counterexample and a missing-input test.
-- Run `python3 -m avlaw_routes review path/to/case.json --fact decision=2026-02-02`. This reads local JSON only. It rejects overlapping rules and unknown facts. The live verification command is restricted to the bundled Finnish example.
-
-A successful local evaluation may contain `null` and a request for confirmation. Exit code 2 signals an invalid request, incomplete extraction or a failed source check. A completed Danish `REVIEW` flags a substantive discrepancy. It is the expected case result.
-
-## Network, attribution and scope
-
-The demo, local evaluation and tests run offline. Live commands send public references or title terms to the specified sources. The Danish check submits fixed public search parameters to OPUS. Avoid entering confidential titles or unpublished case details. The optional `python3 -m avlaw_routes.compare_formats` check uses a separately installed Poppler `pdftotext` executable.
-
-- [Finlex open data](https://www.finlex.fi/fi/avoin-data) is provided by Finland’s Ministry of Justice and maintained by the Legal Register Centre. [Finlex terms](https://www.finlex.fi/fi/ukk) identify [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for its open data. Live output normalizes whitespace and can extract parts of a document. English notes are independent interpretations.
-- [Folketinget](https://oda.ft.dk/), [Retsinformation](https://www.retsinformation.dk/), [Slots- og Kulturstyrelsen](https://slks.dk/omraader/medier-og-tech/kulturbidraget/) and [Lovdata](https://lovdata.no/) provide the other national materials. Consult their respective terms before redistributing a download.
-- The European Audiovisual Observatory’s [IRIS Merlin](https://merlin.obs.coe.int/) and [OPUS](https://opus.obs.coe.int/disclaimer) supply references and comparisons. OPUS describes twice-yearly updates and recommends checking national bulletins.
-
-The package contains code, synthetic tests, explanatory examples, reference identifiers and fingerprints. No source documents, workbooks, databases, third-party packages or private research files are included. The checks do not certify a filing or resolve every subsequent amendment.
+- European Audiovisual Observatory (Council of Europe, Strasbourg). Its legal publications, including IRIS Legal Observations and the IRIS Plus and IRIS Special reports, provide comparative accounts of national audiovisual law across Europe, including investment obligations for audiovisual media services and the transposition of the Audiovisual Media Services Directive. They are a valuable starting point for research; for the purposes of this tool, the national primary texts and the CELLAR texts listed above are the record checked.
+- The EU acts traced in the lineage table are cited by CELEX number and read in CELLAR: Directive (EU) 2018/1808 (32018L1808), Directive (EU) 2019/789 (32019L0789), Directive (EU) 2019/790 (32019L0790), Directive (EU) 2019/882 (32019L0882) and Regulation (EU) 2024/1083 (32024R1083).

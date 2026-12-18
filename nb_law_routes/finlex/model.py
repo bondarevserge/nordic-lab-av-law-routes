@@ -5,7 +5,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from xml.etree import ElementTree as ET
 
-from avlaw_routes.sources import digest, norm
+from nb_law_routes.sources import digest, norm
 
 
 def xml(raw):

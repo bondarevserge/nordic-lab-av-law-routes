@@ -5,9 +5,9 @@ import unittest
 from datetime import date
 from unittest.mock import patch
 
-from avlaw_routes import checks
-from avlaw_routes import denmark as dk
-from avlaw_routes.sources import Review, digest, xml
+from nb_law_routes import checks
+from nb_law_routes import denmark as dk
+from nb_law_routes.sources import Review, digest, xml
 
 
 def example(**changes):
@@ -29,16 +29,26 @@ def payload(*rows, **extra):
 
 
 class Routes(unittest.TestCase):
-    def test_iris_repeated_links_and_unrelated_site(self):
+    def test_ft_links_repeated_and_unrelated_site(self):
         data = b"""<a href="https://www.ft.dk/samling/20231/lovforslag/L159/bilag/1">a</a>
           <a href="https://www.ft.dk/ripdf/samling/20231/lovforslag/l159/d.pdf">b</a>
           <a href="https://example.org/samling/20231/lovforslag/l1/">c</a>
           <a href="https://www.ft.dk/samling/20241/lovforslag/L159/">d</a>"""
-        self.assertEqual(dk.iris_refs(data), [("20231", 159), ("20241", 159)])
+        self.assertEqual(dk.ft_bill_refs(data), [("20231", 159), ("20241", 159)])
 
-    def test_no_guess_from_unlinked_prose(self):
+    def test_parse_ft_url_rejects_other_hosts(self):
+        self.assertEqual(
+            dk.parse_ft_url("https://www.ft.dk/samling/20231/lovforslag/L70/index.htm"), ("20231", 70)
+        )
         with self.assertRaises(Review):
-            dk.by_article(lambda _: b"<h1>20231 L 70 became law</h1>", 1)
+            dk.parse_ft_url("https://example.org/samling/20231/lovforslag/L70/")
+
+    def test_record_requires_matching_sag_id(self):
+        row = example(id=96448)
+        fetch = lambda url: json.dumps(row).encode()
+        self.assertEqual(dk.record(fetch, 96448)["id"], 96448)
+        with self.assertRaises(Review):
+            dk.record(fetch, 98113)
 
     def test_reused_bill_number_without_session(self):
         with self.assertRaises(Review):
@@ -113,24 +123,6 @@ class Routes(unittest.TestCase):
         self.assertEqual(dk.section(xml(b"<r>" + p + b"</r>"), 4), ["alpha beta"])
         with self.assertRaises(Review):
             dk.section(xml(b"<r>" + p + p + b"</r>"), 4)
-
-    def test_vod_rows_move_and_linear_is_excluded(self):
-        rows = {
-            2: {"A": "Denmark"},
-            8: {"A": "VOD services"},
-            9: {"A": "Domestic financial obligations"},
-            23: {"A": "Denmark"},
-            29: {"A": "Targeting financial obligations"},
-            47: {"A": "Denmark"},
-            54: {"A": "Country"},
-            60: {"A": "Denmark"},
-        }
-        with patch("avlaw_routes.checks.sheet", return_value=rows):
-            hits = checks.vod_rows(None, "Denmark")
-            self.assertEqual([hits[k][0] for k in ("domestic", "targeting")], [23, 47])
-            rows[24] = {"A": "Denmark"}
-            with self.assertRaises(Review):
-                checks.vod_rows(None, "Denmark")
 
     def test_amendment_preserves_exceptions_and_stops_at_next_section(self):
         raw = b"""<AendringNyTekst>

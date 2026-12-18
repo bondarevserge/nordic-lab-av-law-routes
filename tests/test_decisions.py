@@ -9,7 +9,7 @@ from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
-from avlaw_routes import RouteError, cli, compare, demo, evaluate, load_route, sources, validate
+from nb_law_routes import RouteError, cli, compare, demo, evaluate, load_route, sources, validate
 
 FIXED = dict(decision="2026-02-02", screening="2026-02-21")
 AGENCY = "Taide- ja kulttuurivirasto / Konst- och kulturmyndigheten (Kuvi)"

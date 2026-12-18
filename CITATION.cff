@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Nordic-Baltic Law Routes"
+version: "0.3.0"
+date-released: "2026-12-18"
+license: "MIT"
+repository-code: "https://github.com/bondarevserge/nordic-baltic-law-routes"
+abstract: "Zero-dependency Python library, CLI, and MCP server verifying Nordic, Baltic, and EU audiovisual, copyright, and media-law claims against official primary sources."
+authors:
+  - family-names: "Bondarev"
+    given-names: "Sergei"
+    affiliation: "Kulturell Fredsstrategi Bondarev Nordic Lab (Helsinki, Finland · Business ID 3560780-6)"
+    orcid: "https://orcid.org/0009-0001-6912-7216"
+keywords:
+  - audiovisual-law
+  - media-law
+  - copyright
+  - nordic
+  - baltic
+  - eur-lex
+  - cellar
+  - mcp

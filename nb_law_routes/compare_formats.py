@@ -4,8 +4,8 @@ import json
 import re
 import subprocess
 
-from avlaw_routes.denmark import document, lookup, section, summary
-from avlaw_routes.sources import Sources, norm, require
+from nb_law_routes.denmark import document, lookup, section, summary
+from nb_law_routes.sources import Sources, norm, require
 
 
 def pdf_body(raw):

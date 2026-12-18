@@ -87,6 +87,6 @@ def render_dk(result):
             f"DKK {gap:,} depends on title eligibility in this example.",
             "The FAQ lists a spending alternative absent from Act 615 as published, §4(4).",
             "Review its legal basis. The example assumes one year, no averaging or credits.",
-            "Run 'check dk' to compare the parliamentary record, enacted text, guidance and OPUS.",
+            "Run 'check dk' to compare the parliamentary record, the enacted text and the guidance.",
         ]
     )

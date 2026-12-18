@@ -8,8 +8,8 @@ from http.client import HTTPException
 from urllib.parse import urlsplit
 from xml.etree.ElementTree import ParseError
 
-from avlaw_routes.rules import load_route
-from avlaw_routes.sources import Sources, digest, require
+from nb_law_routes.rules import load_route
+from nb_law_routes.sources import Sources, digest, require
 
 from .akn import parse_akn
 from .model import attr, txt, xml

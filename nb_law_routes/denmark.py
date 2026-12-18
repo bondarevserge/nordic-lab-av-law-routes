@@ -4,11 +4,10 @@ import json
 import re
 from urllib.parse import quote, urlsplit
 
-from avlaw_routes.sources import Page, Review, norm, one, require, xml
+from nb_law_routes.sources import Page, Review, norm, one, require, xml
 
 ELI = "https://www.retsinformation.dk/eli"
 ODA = "https://oda.ft.dk/api/Sag"
-MERLIN = "https://merlin.obs.coe.int/article/"
 FT_PATH = re.compile(r"/samling/(\d{5})/lovforslag/l([1-9][0-9]{0,4})(?:/|$)", re.I)
 
 
@@ -18,17 +17,25 @@ def number(value):
     return int(match[1])
 
 
-def iris_refs(data):
+def ft_bill_refs(data):
+    """Folketing bill references from explicit ft.dk links in a page. Prose is never parsed."""
     page = Page(data)
     out = set()
     for link in page.links:
-        url = urlsplit(link)
-        if url.hostname not in ("www.ft.dk", "ft.dk") or url.scheme not in ("http", "https"):
-            continue
-        m = FT_PATH.search(url.path)
-        if m:
-            out.add((m[1], int(m[2])))
+        ref = parse_ft_url(link, strict=False)
+        if ref:
+            out.add(ref)
     return sorted(out)
+
+
+def parse_ft_url(link, *, strict=True):
+    """Return (session, bill) for an ft.dk bill URL, e.g. /samling/20231/lovforslag/L159/."""
+    url = urlsplit(str(link).strip())
+    ok = url.hostname in ("www.ft.dk", "ft.dk") and url.scheme in ("http", "https")
+    m = FT_PATH.search(url.path) if ok else None
+    if strict:
+        require(m, "Expected an ft.dk bill URL such as https://www.ft.dk/samling/20231/lovforslag/L159/")
+    return (m[1], int(m[2])) if m else None
 
 
 def lookup(fetch, *, session=None, bill=None, title=None):
@@ -66,9 +73,19 @@ def lookup(fetch, *, session=None, bill=None, title=None):
     return rows
 
 
-def by_article(fetch, article):
-    require(re.fullmatch(r"[1-9]\d{0,7}", str(article)), "Use a MERLIN article number")
-    refs = iris_refs(fetch(MERLIN + str(article)))
+def record(fetch, sag_id):
+    """One Folketing case (Sag) straight from the ODA OData service."""
+    require(re.fullmatch(r"[1-9][0-9]{0,7}", str(sag_id)), "Use a numeric ODA Sag id")
+    data = json.loads(fetch(f"{ODA}({int(sag_id)})?$expand=Periode,Sagsstatus"))
+    row = data.get("value", [data])[0] if isinstance(data.get("value"), list) else data
+    require(str(row.get("id")) == str(int(sag_id)), "ODA returned a different case")
+    require(row.get("Periode", {}).get("type") == "samling", "Unexpected parliamentary period")
+    require(isinstance(row.get("Sagsstatus"), dict), "Case status not expanded")
+    return row
+
+
+def by_links(fetch, refs):
+    """Resolve explicit (session, bill) pairs to ODA cases. Never guesses from prose."""
     require(0 < len(refs) <= 10, "No supported ft.dk bill links or too many links for one lookup")
     return [lookup(fetch, session=s, bill=f"L {b}")[0] for s, b in refs]
 

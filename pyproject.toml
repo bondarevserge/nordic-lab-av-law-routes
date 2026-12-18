@@ -3,22 +3,46 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "av-law-routes"
-version = "0.1.0rc1"
-description = "Nordic Lab: AV Law Routes — source checks for audiovisual law decisions"
+name = "nordic-baltic-law-routes"
+version = "0.3.0"
+description = "Check Nordic, Baltic and EU audiovisual and copyright law claims against the official primary texts, with abstention when evidence is missing"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
+authors = [
+    {name = "Sergei Bondarev"},
+]
+keywords = ["legal-verification", "audiovisual", "copyright", "eur-lex", "cellar", "mcp", "nordic", "baltic"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+]
+license = { text = "MIT" }
+
+[project.urls]
+Repository = "https://github.com/bondarevserge/nordic-baltic-law-routes"
+ORCID = "https://orcid.org/0009-0001-6912-7216"
 
 [project.scripts]
-avlaw = "avlaw_routes.cli:main"
+nb-law-routes = "nb_law_routes.cli:main"
+avlaw = "nb_law_routes.cli:main"
 
 [tool.setuptools]
-packages = ["avlaw_routes", "avlaw_routes.finlex"]
+packages = [
+    "nb_law_routes",
+    "nb_law_routes.finlex",
+    "nb_law_routes.countries",
+    "avlaw_routes",
+]
 include-package-data = false
 
 [tool.setuptools.package-data]
-avlaw_routes = ["examples/fi-screening.json", "examples/fingerprints.json"]
+nb_law_routes = ["examples/fi-screening.json", "examples/fingerprints.json"]
 
 [tool.ruff]
 line-length = 100
